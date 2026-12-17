@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "virtualschema",
+    srcs = ["virtualschema.go"],
+    importpath = "autosql/pkg/zdm/virtualschema",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+    ],
+)
+
+go_test(
+    name = "virtualschema_test",
+    srcs = [
+        "virtualschema_integration_test.go",
+        "virtualschema_test.go",
+    ],
+    embed = [":virtualschema"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

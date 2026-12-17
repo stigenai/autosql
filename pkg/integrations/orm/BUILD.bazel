@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "orm",
+    srcs = ["orm.go"],
+    importpath = "autosql/pkg/integrations/orm",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/schema",
+    ],
+)
+
+go_test(
+    name = "orm_test",
+    srcs = ["orm_test.go"],
+    embed = [":orm"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/schema",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

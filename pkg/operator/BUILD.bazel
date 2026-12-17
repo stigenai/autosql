@@ -1,0 +1,50 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "operator",
+    srcs = [
+        "completion.go",
+        "file_store.go",
+        "operator.go",
+        "persistence.go",
+    ],
+    importpath = "autosql/pkg/operator",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/bootstrap",
+        "//pkg/executor",
+        "//pkg/workloadidentity",
+    ],
+)
+
+go_test(
+    name = "operator_test",
+    srcs = [
+        "bootstrap_integration_test.go",
+        "completion_test.go",
+        "execution_probe_test.go",
+        "operator_test.go",
+        "persistence_test.go",
+        "store_test.go",
+    ],
+    embed = [":operator"],
+    deps = [
+        "//pkg/bootstrap",
+        "//pkg/executor",
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

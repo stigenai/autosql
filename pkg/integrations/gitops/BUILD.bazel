@@ -1,0 +1,26 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "gitops",
+    srcs = ["gitops.go"],
+    importpath = "autosql/pkg/integrations/gitops",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/integration"],
+)
+
+go_test(
+    name = "gitops_test",
+    srcs = ["gitops_test.go"],
+    embed = [":gitops"],
+    deps = ["//pkg/integration"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

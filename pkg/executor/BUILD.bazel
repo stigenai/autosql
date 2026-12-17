@@ -1,0 +1,61 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "executor",
+    srcs = [
+        "audit.go",
+        "backend.go",
+        "bookkeeping.go",
+        "completion.go",
+        "completion_postgres.go",
+        "execution_start.go",
+        "executor.go",
+    ],
+    importpath = "autosql/pkg/executor",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+go_test(
+    name = "executor_test",
+    srcs = [
+        "audit_completion_test.go",
+        "audit_test.go",
+        "bookkeeping_test.go",
+        "completion_postgres_test.go",
+        "completion_test.go",
+        "execution_start_test.go",
+        "executor_integration_test.go",
+        "state_machine_test.go",
+    ],
+    embed = [":executor"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/guardrail",
+        "//pkg/plan",
+        "//pkg/plugin/sample",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

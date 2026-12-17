@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "sample",
+    srcs = ["sample.go"],
+    importpath = "autosql/pkg/plugin/sample",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/schema",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

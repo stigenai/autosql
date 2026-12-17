@@ -1,0 +1,43 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "plan",
+    srcs = [
+        "author.go",
+        "plan.go",
+    ],
+    importpath = "autosql/pkg/plan",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/safety",
+        "//pkg/schema",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+    ],
+)
+
+go_test(
+    name = "plan_test",
+    srcs = [
+        "author_test.go",
+        "metadata_test.go",
+        "plan_test.go",
+    ],
+    embed = [":plan"],
+    deps = [
+        "//pkg/guardrail",
+        "//pkg/plugin",
+        "//pkg/postgres",
+        "//pkg/schema",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

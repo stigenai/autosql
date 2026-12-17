@@ -1,0 +1,57 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "config",
+    srcs = [
+        "config.go",
+        "effective.go",
+        "hcl_bounds.go",
+        "hcl_template.go",
+        "identity.go",
+        "input_files.go",
+        "input_manifest.go",
+        "input_verify.go",
+        "parse_hcl.go",
+        "parse_json.go",
+        "project.go",
+        "project_environment.go",
+    ],
+    importpath = "autosql/pkg/config",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/migrate",
+        "//pkg/secret",
+        "@com_github_hashicorp_hcl_v2//:hcl",
+        "@com_github_hashicorp_hcl_v2//hclsyntax",
+        "@com_github_zclconf_go_cty//cty",
+        "@com_github_zclconf_go_cty//cty/json",
+    ],
+)
+
+go_test(
+    name = "config_test",
+    srcs = [
+        "config_test.go",
+        "identity_test.go",
+        "input_files_test.go",
+        "input_manifest_test.go",
+        "input_verify_test.go",
+        "project_test.go",
+    ],
+    embed = [":config"],
+    deps = [
+        "//pkg/migrate",
+        "//pkg/secret",
+        "//pkg/source",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

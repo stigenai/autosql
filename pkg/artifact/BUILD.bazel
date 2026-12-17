@@ -1,0 +1,48 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "artifact",
+    srcs = [
+        "artifact.go",
+        "observation.go",
+        "project_inputs.go",
+        "registry.go",
+    ],
+    importpath = "autosql/pkg/artifact",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/guardrail",
+        "//pkg/plan",
+        "//pkg/precheck",
+        "@org_golang_x_sys//unix",
+    ],
+)
+
+go_test(
+    name = "artifact_test",
+    srcs = [
+        "artifact_test.go",
+        "managed_registry_test.go",
+        "observation_test.go",
+        "project_inputs_test.go",
+    ],
+    embed = [":artifact"],
+    deps = [
+        "//pkg/guardrail",
+        "//pkg/plan",
+        "//pkg/plugin/sample",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "@org_golang_x_sys//unix",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "shadowsync",
+    srcs = ["shadowsync.go"],
+    importpath = "autosql/pkg/zdm/shadowsync",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+go_test(
+    name = "shadowsync_test",
+    srcs = [
+        "shadowsync_integration_test.go",
+        "shadowsync_test.go",
+    ],
+    embed = [":shadowsync"],
+    deps = [
+        "//pkg/zdm/virtualschema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

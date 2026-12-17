@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "backup",
+    srcs = ["backup.go"],
+    importpath = "autosql/pkg/backup",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "backup_test",
+    srcs = ["backup_test.go"],
+    embed = [":backup"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

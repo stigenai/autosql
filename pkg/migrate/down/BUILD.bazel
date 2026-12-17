@@ -1,0 +1,50 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "down",
+    srcs = [
+        "down.go",
+        "replay.go",
+    ],
+    importpath = "autosql/pkg/migrate/down",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/executor",
+        "//pkg/guardrail",
+        "//pkg/migrate",
+        "//pkg/migrate/revision",
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "//pkg/simulate",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+go_test(
+    name = "down_test",
+    srcs = [
+        "down_test.go",
+        "replay_integration_test.go",
+    ],
+    embed = [":down"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/migrate",
+        "//pkg/migrate/revision",
+        "//pkg/schema",
+        "//pkg/simulate",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

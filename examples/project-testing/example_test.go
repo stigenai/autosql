@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -16,7 +18,41 @@ import (
 	"autosql/pkg/source"
 )
 
+// useMaterializedExampleDir dereferences symlinked fixture files (such as in a
+// Bazel runfiles tree) into a temporary directory so autosql's symlink-confined
+// project input checks operate on real files inside TEST_TMPDIR.
+func useMaterializedExampleDir(t *testing.T) {
+	t.Helper()
+	info, err := os.Lstat("autosql.hcl")
+	if err != nil || info.Mode()&os.ModeSymlink == 0 {
+		return
+	}
+	dst := t.TempDir()
+	err = filepath.WalkDir(".", func(path string, entry fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if path == "." {
+			return nil
+		}
+		target := filepath.Join(dst, path)
+		if entry.IsDir() {
+			return os.MkdirAll(target, 0o755)
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(target, data, 0o600)
+	})
+	if err != nil {
+		t.Fatalf("materialize example directory: %v", err)
+	}
+	t.Chdir(dst)
+}
+
 func TestTestLanguageExamples(t *testing.T) {
+	useMaterializedExampleDir(t)
 	for _, name := range []string{"tests/schema.test.hcl", "tests/upgrade.test.hcl", "failures/regression.test.hcl"} {
 		data, err := os.ReadFile(name)
 		if err != nil {
@@ -47,6 +83,7 @@ func TestTestLanguageExamples(t *testing.T) {
 }
 
 func TestProjectExamplesAgreeWithoutCredentials(t *testing.T) {
+	useMaterializedExampleDir(t)
 	for _, environment := range []string{"local", "ci/postgres", "production"} {
 		var previous []byte
 		for _, name := range []string{"autosql.hcl", "autosql.json"} {
@@ -127,6 +164,7 @@ func TestProjectExampleCLIAndRefusals(t *testing.T) {
 }
 
 func TestProjectExampleLocalSchemaAndPlanCommands(t *testing.T) {
+	useMaterializedExampleDir(t)
 	for _, environment := range []string{"local", "ci/postgres", "production"} {
 		for _, command := range [][]string{{"schema", "load"}, {"plan", "--from", "sql:current.sql"}} {
 			var previous map[string]any

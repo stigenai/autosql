@@ -1,0 +1,27 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "approval",
+    srcs = ["approval.go"],
+    importpath = "autosql/pkg/approval",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "approval_test",
+    srcs = [
+        "approval_test.go",
+        "observation_test.go",
+    ],
+    embed = [":approval"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

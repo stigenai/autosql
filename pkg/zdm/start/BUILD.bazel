@@ -1,0 +1,42 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "start",
+    srcs = [
+        "pipeline.go",
+        "start.go",
+    ],
+    importpath = "autosql/pkg/zdm/start",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/zdm/backfill",
+        "//pkg/zdm/shadowsync",
+        "//pkg/zdm/virtualschema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+go_test(
+    name = "start_test",
+    srcs = [
+        "start_integration_test.go",
+        "start_test.go",
+    ],
+    embed = [":start"],
+    deps = [
+        "//pkg/zdm/backfill",
+        "//pkg/zdm/shadowsync",
+        "//pkg/zdm/virtualschema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

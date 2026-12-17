@@ -7,3 +7,7 @@
 
 # JavaScript dependencies are restored from lockfiles for packaging/tests.
 **/node_modules/
+
+# Bazel
+/bazel-*
+/user.bazelrc

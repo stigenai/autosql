@@ -1,0 +1,35 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "bootstrap",
+    srcs = [
+        "authority.go",
+        "database.go",
+        "plan.go",
+    ],
+    importpath = "autosql/pkg/bootstrap",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plan",
+        "//pkg/schema",
+    ],
+)
+
+go_test(
+    name = "bootstrap_test",
+    srcs = [
+        "authority_test.go",
+        "database_test.go",
+    ],
+    embed = [":bootstrap"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

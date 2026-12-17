@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "contract",
+    srcs = ["contract.go"],
+    importpath = "autosql/pkg/zdm/contract",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+go_test(
+    name = "contract_test",
+    srcs = [
+        "contract_integration_test.go",
+        "contract_test.go",
+    ],
+    embed = [":contract"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

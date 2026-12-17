@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "deploy",
+    srcs = ["deploy.go"],
+    importpath = "autosql/pkg/integrations/deploy",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "deploy_test",
+    srcs = ["deploy_test.go"],
+    embed = [":deploy"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

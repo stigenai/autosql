@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "ide",
+    srcs = ["ide.go"],
+    importpath = "autosql/pkg/integrations/ide",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "ide_test",
+    srcs = ["ide_test.go"],
+    embed = [":ide"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)
