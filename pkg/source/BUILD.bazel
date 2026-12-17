@@ -1,0 +1,66 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "source",
+    srcs = [
+        "dynamic.go",
+        "hcl.go",
+        "hcl_compute.go",
+        "hcl_expression.go",
+        "hcl_format.go",
+        "hcl_native.go",
+        "hcl_reference.go",
+        "inline_constraints.go",
+        "load.go",
+        "statement.go",
+    ],
+    importpath = "autosql/pkg/source",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/schema",
+        "@com_github_hashicorp_hcl_v2//:hcl",
+        "@com_github_hashicorp_hcl_v2//hclsyntax",
+        "@com_github_hashicorp_hcl_v2//hclwrite",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+        "@com_github_zclconf_go_cty//cty",
+        "@com_github_zclconf_go_cty//cty/convert",
+        "@com_github_zclconf_go_cty//cty/function",
+        "@com_github_zclconf_go_cty//cty/function/stdlib",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+        "@org_golang_google_protobuf//reflect/protoreflect",
+    ],
+)
+
+go_test(
+    name = "source_test",
+    srcs = [
+        "dynamic_test.go",
+        "hcl_compute_test.go",
+        "hcl_native_test.go",
+        "hcl_performance_test.go",
+        "hcl_postgres_test.go",
+        "hcl_test.go",
+        "inline_constraints_test.go",
+        "inline_plan_test.go",
+        "load_test.go",
+        "statement_test.go",
+    ],
+    embed = [":source"],
+    deps = [
+        "//pkg/dbtest",
+        "//pkg/postgres",
+        "//pkg/schema",
+        "@com_github_hashicorp_hcl_v2//hclsyntax",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

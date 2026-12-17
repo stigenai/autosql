@@ -1,0 +1,42 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "guardrail",
+    srcs = ["guardrail.go"],
+    importpath = "autosql/pkg/guardrail",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/approval",
+        "//pkg/policy",
+        "//pkg/precheck",
+        "//pkg/safety",
+        "//pkg/schema",
+    ],
+)
+
+go_test(
+    name = "guardrail_test",
+    srcs = [
+        "guardrail_test.go",
+        "observation_test.go",
+        "project_inputs_test.go",
+    ],
+    embed = [":guardrail"],
+    deps = [
+        "//pkg/approval",
+        "//pkg/policy",
+        "//pkg/precheck",
+        "//pkg/safety",
+        "//pkg/schema",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

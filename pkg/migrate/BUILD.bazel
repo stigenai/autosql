@@ -1,0 +1,75 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "migrate",
+    srcs = [
+        "checkpoint.go",
+        "generate.go",
+        "generate_directory.go",
+        "migrate.go",
+        "operator_artifact.go",
+        "project_inputs.go",
+        "snapshot_read.go",
+    ],
+    importpath = "autosql/pkg/migrate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/approval",
+        "//pkg/artifact",
+        "//pkg/bootstrap",
+        "//pkg/guardrail",
+        "//pkg/plan",
+        "//pkg/plugin",
+        "//pkg/policy",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/safety",
+        "//pkg/schema",
+        "//pkg/simulate",
+        "//pkg/source",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+        "@org_golang_x_sys//unix",
+    ],
+)
+
+go_test(
+    name = "migrate_test",
+    srcs = [
+        "checkpoint_integration_test.go",
+        "generate_directory_test.go",
+        "generate_integration_test.go",
+        "migrate_test.go",
+        "operator_artifact_test.go",
+        "project_inputs_test.go",
+        "snapshot_read_test.go",
+        "suppressions_digest_test.go",
+    ],
+    embed = [":migrate"],
+    deps = [
+        "//pkg/approval",
+        "//pkg/artifact",
+        "//pkg/bootstrap",
+        "//pkg/plan",
+        "//pkg/policy",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/safety",
+        "//pkg/schema",
+        "//pkg/simulate",
+        "//pkg/source",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+        "@org_golang_x_sys//unix",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

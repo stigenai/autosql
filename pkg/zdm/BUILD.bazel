@@ -1,0 +1,33 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "zdm",
+    srcs = [
+        "manifest.go",
+        "metadata.go",
+    ],
+    importpath = "autosql/pkg/zdm",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/postgres",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+go_test(
+    name = "zdm_test",
+    srcs = ["metadata_integration_test.go"],
+    embed = [":zdm"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

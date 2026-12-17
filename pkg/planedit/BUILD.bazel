@@ -1,0 +1,45 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "planedit",
+    srcs = ["planedit.go"],
+    importpath = "autosql/pkg/planedit",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/plan",
+        "//pkg/precheck",
+        "//pkg/source",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+        "@org_golang_google_protobuf//encoding/protojson",
+    ],
+)
+
+go_test(
+    name = "planedit_test",
+    srcs = [
+        "planedit_integration_test.go",
+        "planedit_test.go",
+    ],
+    embed = [":planedit"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/executor",
+        "//pkg/guardrail",
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "//pkg/simulate",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "reference",
+    srcs = ["reference.go"],
+    importpath = "autosql/pkg/reference",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "reference_test",
+    srcs = ["reference_test.go"],
+    embed = [":reference"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,26 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "schemadoc",
+    srcs = ["schemadoc.go"],
+    importpath = "autosql/pkg/schemadoc",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/schema"],
+)
+
+go_test(
+    name = "schemadoc_test",
+    srcs = ["schemadoc_test.go"],
+    embed = [":schemadoc"],
+    deps = ["//pkg/schema"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

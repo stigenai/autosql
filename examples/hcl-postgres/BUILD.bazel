@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_test")
+
+go_test(
+    name = "hcl-postgres_test",
+    srcs = ["example_test.go"],
+    data = glob(
+        ["**"],
+        exclude = [
+            "BUILD.bazel",
+            "*.go",
+        ],
+    ),  # keep
+    deps = [
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/schema",
+        "//pkg/source",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,22 @@
+module(name = "autosql")
+
+bazel_dep(name = "rules_go", version = "0.65.0")
+bazel_dep(name = "gazelle", version = "0.54.0")
+
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.download(version = "1.26.12")
+
+go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
+go_deps.from_file(go_mod = "//:go.mod")
+go_deps.gazelle_override(
+    directives = [
+        "gazelle:exclude parser/include",
+    ],
+    path = "github.com/pganalyze/pg_query_go/v6",
+)
+go_deps.module_override(
+    patch_strip = 1,
+    patches = ["//bazel/patches:pg_query_go_v6.patch"],
+    path = "github.com/pganalyze/pg_query_go/v6",
+)
+use_repo(go_deps, "com_github_aws_aws_sdk_go_v2_config", "com_github_aws_aws_sdk_go_v2_feature_rds_auth", "com_github_azure_azure_sdk_for_go_sdk_azcore", "com_github_azure_azure_sdk_for_go_sdk_azidentity", "com_github_go_logr_logr", "com_github_hashicorp_hcl_v2", "com_github_hashicorp_terraform_plugin_framework", "com_github_jackc_pgx_v5", "com_github_pganalyze_pg_query_go_v6", "com_github_prometheus_client_golang", "com_github_prometheus_common", "com_github_zclconf_go_cty", "in_gopkg_yaml_v3", "io_k8s_api", "io_k8s_apimachinery", "io_k8s_client_go", "io_k8s_sigs_controller_runtime", "org_golang_google_protobuf", "org_golang_x_oauth2", "org_golang_x_sys")

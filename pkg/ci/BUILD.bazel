@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "ci",
+    srcs = ["changeset.go"],
+    importpath = "autosql/pkg/ci",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "ci_test",
+    srcs = ["changeset_test.go"],
+    deps = [":ci"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

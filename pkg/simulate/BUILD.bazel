@@ -1,0 +1,45 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "simulate",
+    srcs = [
+        "postgres.go",
+        "simulate.go",
+    ],
+    importpath = "autosql/pkg/simulate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plan",
+        "//pkg/postgres",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+go_test(
+    name = "simulate_test",
+    srcs = [
+        "postgres_integration_test.go",
+        "simulate_test.go",
+    ],
+    embed = [":simulate"],
+    deps = [
+        "//pkg/plan",
+        "//pkg/plugin/sample",
+        "//pkg/postgres",
+        "//pkg/schema",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

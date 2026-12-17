@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "rollback",
+    srcs = ["rollback.go"],
+    importpath = "autosql/pkg/zdm/rollback",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+go_test(
+    name = "rollback_test",
+    srcs = [
+        "rollback_integration_test.go",
+        "rollback_test.go",
+    ],
+    embed = [":rollback"],
+    deps = ["@com_github_jackc_pgx_v5//:pgx"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,31 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "provider",
+    srcs = ["provider.go"],
+    importpath = "autosql/pkg/provider",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/schema",
+    ],
+)
+
+go_test(
+    name = "provider_test",
+    srcs = ["provider_test.go"],
+    deps = [
+        ":provider",
+        "//pkg/schema",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

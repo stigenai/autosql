@@ -1,0 +1,26 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "terraform",
+    srcs = ["provider.go"],
+    importpath = "autosql/pkg/integrations/terraform",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/integrations/deploy"],
+)
+
+go_test(
+    name = "terraform_test",
+    srcs = ["provider_test.go"],
+    embed = [":terraform"],
+    deps = ["//pkg/integrations/deploy"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "devflow",
+    srcs = ["devflow.go"],
+    importpath = "autosql/pkg/integrations/devflow",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/schema",
+        "//pkg/source",
+    ],
+)
+
+go_test(
+    name = "devflow_test",
+    srcs = ["devflow_test.go"],
+    embed = [":devflow"],
+    deps = ["//pkg/source"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

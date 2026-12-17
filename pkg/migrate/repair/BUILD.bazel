@@ -1,0 +1,35 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "repair",
+    srcs = ["repair.go"],
+    importpath = "autosql/pkg/migrate/repair",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/executor",
+        "//pkg/migrate",
+        "//pkg/migrate/revision",
+    ],
+)
+
+go_test(
+    name = "repair_test",
+    srcs = ["repair_test.go"],
+    embed = [":repair"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/migrate/revision",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

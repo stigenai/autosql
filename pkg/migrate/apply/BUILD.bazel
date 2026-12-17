@@ -1,0 +1,52 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "apply",
+    srcs = ["apply.go"],
+    importpath = "autosql/pkg/migrate/apply",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/artifact",
+        "//pkg/executor",
+        "//pkg/migrate",
+        "//pkg/migrate/revision",
+        "//pkg/plan",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+go_test(
+    name = "apply_test",
+    srcs = [
+        "apply_integration_test.go",
+        "apply_test.go",
+    ],
+    embed = [":apply"],
+    deps = [
+        "//pkg/approval",
+        "//pkg/artifact",
+        "//pkg/executor",
+        "//pkg/guardrail",
+        "//pkg/migrate",
+        "//pkg/migrate/revision",
+        "//pkg/plan",
+        "//pkg/plugin",
+        "//pkg/policy",
+        "//pkg/postgres",
+        "//pkg/precheck",
+        "//pkg/schema",
+        "//pkg/simulate",
+        "//pkg/source",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

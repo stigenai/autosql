@@ -1,0 +1,106 @@
+load("@gazelle//:def.bzl", "gazelle")
+load("@rules_go//go:def.bzl", "go_test")
+
+# gazelle:prefix autosql
+# gazelle:proto disable
+# gazelle:exclude .beads
+# gazelle:exclude .scratch
+# gazelle:exclude .tools
+# gazelle:exclude .devenv
+# gazelle:exclude bazel
+
+exports_files([
+    ".github/workflows/autosql-reusable.yml",
+    "action.yml",
+    "deploy/operator/rbac.yaml",
+    "integrations/azure-devops/tasks/autosql/task.json",
+    "integrations/bitbucket/Dockerfile",
+    "integrations/bitbucket/pipe.yml",
+    "integrations/circleci/orb.yml",
+    "integrations/github/action.yml",
+    "integrations/github/run.sh",
+    "templates/autosql/template.yml",
+])
+
+gazelle(name = "gazelle")
+
+go_test(
+    name = "autosql_test",
+    srcs = ["feature_catalog_test.go"],
+    data = [
+        # keep
+        "CONSTITUTION.md",
+        "//cmd/autosql:package_srcs",
+        "//cmd/terraform-provider-autosql:package_srcs",
+        "//examples/hcl-postgres:package_srcs",
+        "//examples/project-testing:package_srcs",
+        "//internal/cli:package_srcs",
+        "//internal/operatorcontroller:package_srcs",
+        "//internal/terraformprovider:package_srcs",
+        "//pkg/analytics:package_srcs",
+        "//pkg/approval:package_srcs",
+        "//pkg/artifact:package_srcs",
+        "//pkg/auditlog:package_srcs",
+        "//pkg/backup:package_srcs",
+        "//pkg/bootstrap:package_srcs",
+        "//pkg/ci:package_srcs",
+        "//pkg/config:package_srcs",
+        "//pkg/dbtest:package_srcs",
+        "//pkg/dialect:package_srcs",
+        "//pkg/drift:package_srcs",
+        "//pkg/executor:package_srcs",
+        "//pkg/fleet:package_srcs",
+        "//pkg/guardrail:package_srcs",
+        "//pkg/integration:package_srcs",
+        "//pkg/integrations/deploy:package_srcs",
+        "//pkg/integrations/devflow:package_srcs",
+        "//pkg/integrations/gitops:package_srcs",
+        "//pkg/integrations/ide:package_srcs",
+        "//pkg/integrations/orm:package_srcs",
+        "//pkg/integrations/terraform:package_srcs",
+        "//pkg/inventory:package_srcs",
+        "//pkg/migrate:package_srcs",
+        "//pkg/migrate/apply:package_srcs",
+        "//pkg/migrate/down:package_srcs",
+        "//pkg/migrate/repair:package_srcs",
+        "//pkg/migrate/revision:package_srcs",
+        "//pkg/monitor:package_srcs",
+        "//pkg/operator:package_srcs",
+        "//pkg/plan:package_srcs",
+        "//pkg/planedit:package_srcs",
+        "//pkg/plugin:package_srcs",
+        "//pkg/plugin/plugintest:package_srcs",
+        "//pkg/plugin/sample:package_srcs",
+        "//pkg/policy:package_srcs",
+        "//pkg/postgres:package_srcs",
+        "//pkg/precheck:package_srcs",
+        "//pkg/provider:package_srcs",
+        "//pkg/reference:package_srcs",
+        "//pkg/safety:package_srcs",
+        "//pkg/schema:package_srcs",
+        "//pkg/schemadoc:package_srcs",
+        "//pkg/secret:package_srcs",
+        "//pkg/security:package_srcs",
+        "//pkg/simulate:package_srcs",
+        "//pkg/source:package_srcs",
+        "//pkg/tenantfleet:package_srcs",
+        "//pkg/workloadidentity:package_srcs",
+        "//pkg/zdm:package_srcs",
+        "//pkg/zdm/backfill:package_srcs",
+        "//pkg/zdm/compatmatrix:package_srcs",
+        "//pkg/zdm/contract:package_srcs",
+        "//pkg/zdm/expandplan:package_srcs",
+        "//pkg/zdm/rollback:package_srcs",
+        "//pkg/zdm/shadowsync:package_srcs",
+        "//pkg/zdm/start:package_srcs",
+        "//pkg/zdm/virtualschema:package_srcs",
+        "//pkg/zerodowntime:package_srcs",
+    ] + glob([
+        ".github/**",
+        "deploy/**",
+        "docs/**",
+        "examples/**",
+        "scripts/**",
+    ]),
+    deps = ["//pkg/postgres"],
+)

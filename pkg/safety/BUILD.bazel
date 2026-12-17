@@ -1,0 +1,36 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "safety",
+    srcs = [
+        "advanced.go",
+        "builtin.go",
+        "doc.go",
+        "report.go",
+        "safety.go",
+    ],
+    importpath = "autosql/pkg/safety",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/schema"],
+)
+
+go_test(
+    name = "safety_test",
+    srcs = [
+        "advanced_test.go",
+        "safety_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":safety"],
+    deps = ["//pkg/schema"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

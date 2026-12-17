@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "dialect",
+    srcs = ["dialect.go"],
+    importpath = "autosql/pkg/dialect",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/plugin",
+        "//pkg/schema",
+    ],
+)
+
+go_test(
+    name = "dialect_test",
+    srcs = ["dialect_test.go"],
+    embed = [":dialect"],
+    deps = ["//pkg/schema"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

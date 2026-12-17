@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_test")
+
+go_test(
+    name = "compatmatrix_test",
+    srcs = [
+        "benchmark_test.go",
+        "fault_integration_test.go",
+        "matrix_integration_test.go",
+        "performance_integration_test.go",
+    ],
+    deps = [
+        "//pkg/zdm/backfill",
+        "//pkg/zdm/shadowsync",
+        "//pkg/zdm/start",
+        "//pkg/zdm/virtualschema",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

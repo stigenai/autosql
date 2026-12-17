@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "security",
+    srcs = ["security.go"],
+    importpath = "autosql/pkg/security",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/secret"],
+)
+
+go_test(
+    name = "security_test",
+    srcs = ["security_test.go"],
+    embed = [":security"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -44,10 +44,22 @@ func TestLocalReadCommandsKeepTrustedPlanSubcommands(t *testing.T) {
 
 func TestBuiltBinaryRunsDocumentedOperatorCLISubcommands(t *testing.T) {
 	directory := t.TempDir()
-	binary := filepath.Join(directory, "autosql")
-	build := exec.Command("go", "build", "-o", binary, ".")
-	if output, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build autosql: %v\n%s", err, output)
+	binary := os.Getenv("AUTOSQL_TEST_BIN")
+	if binary != "" {
+		if _, err := os.Stat(binary); err != nil {
+			binary = filepath.Join("..", "..", binary)
+		}
+		abs, err := filepath.Abs(binary)
+		if err != nil {
+			t.Fatalf("resolve AUTOSQL_TEST_BIN: %v", err)
+		}
+		binary = abs
+	} else {
+		binary = filepath.Join(directory, "autosql")
+		build := exec.Command("go", "build", "-o", binary, ".")
+		if output, err := build.CombinedOutput(); err != nil {
+			t.Fatalf("build autosql: %v\n%s", err, output)
+		}
 	}
 	t.Run("configuration validation ignores production setup", func(t *testing.T) {
 		project := filepath.Join(directory, "project.hcl")

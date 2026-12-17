@@ -1,0 +1,46 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "expandplan",
+    srcs = [
+        "live.go",
+        "plan.go",
+    ],
+    importpath = "autosql/pkg/zdm/expandplan",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/postgres",
+        "//pkg/schema",
+        "//pkg/zerodowntime",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+        "@com_github_pganalyze_pg_query_go_v6//:pg_query_go",
+    ],
+)
+
+go_test(
+    name = "expandplan_test",
+    srcs = [
+        "concurrency_integration_test.go",
+        "live_integration_test.go",
+        "live_test.go",
+        "plan_test.go",
+    ],
+    embed = [":expandplan"],
+    deps = [
+        "//pkg/zdm",
+        "//pkg/zerodowntime",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

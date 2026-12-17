@@ -1,0 +1,35 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "backfill",
+    srcs = ["backfill.go"],
+    importpath = "autosql/pkg/zdm/backfill",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+go_test(
+    name = "backfill_test",
+    srcs = [
+        "backfill_integration_test.go",
+        "backfill_test.go",
+    ],
+    embed = [":backfill"],
+    deps = [
+        "//pkg/zdm/shadowsync",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

@@ -1,0 +1,45 @@
+--- a/parser/BUILD.bazel
++++ b/parser/BUILD.bazel
+@@ -1,4 +1,17 @@
+ load("@io_bazel_rules_go//go:def.bzl", "go_library")
++load("@rules_cc//cc:defs.bzl", "cc_library")
++
++cc_library(
++    name = "pg_query_headers",
++    includes = [
++        "include",
++        "include/postgres",
++    ],
++    textual_hdrs = glob([
++        "include/**/*.h",
++        "include/**/*.c",
++    ]),
++)
+ 
+ go_library(
+     name = "parser",
+@@ -86,16 +99,16 @@
+         "string_to_bytes.go",
+         "xxhash.c",
+     ],
++    cdeps = [":pg_query_headers"],
+     cgo = True,
+-    clinkopts = [""],
+     copts = [
+-        "-Iparser/include -Iparser/include/postgres -g -fstack-protector -std=gnu99 -Wno-unknown-warning-option -Wno-typedef-redefinition -DXXH_NAMESPACE=PG_QUERY_",
+-    ] + select({
+-        "@io_bazel_rules_go//go/platform:windows": [
+-            "-Iparser/include/postgres/port/win32",
+-        ],
+-        "//conditions:default": [],
+-    }),
++        "-g",
++        "-fstack-protector",
++        "-std=gnu99",
++        "-Wno-unknown-warning-option",
++        "-Wno-typedef-redefinition",
++        "-DXXH_NAMESPACE=PG_QUERY_",
++    ],
+     importpath = "github.com/pganalyze/pg_query_go/v6/parser",
+     importpath_aliases = ["github.com/pganalyze/pg_query_go/parser"],
+     visibility = ["//visibility:public"],

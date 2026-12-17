@@ -1,0 +1,33 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fleet",
+    srcs = [
+        "execute.go",
+        "gates.go",
+        "recovery.go",
+        "rollout.go",
+        "state.go",
+        "target.go",
+        "types.go",
+    ],
+    importpath = "autosql/pkg/fleet",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/artifact"],
+)
+
+go_test(
+    name = "fleet_test",
+    srcs = ["fleet_test.go"],
+    embed = [":fleet"],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)

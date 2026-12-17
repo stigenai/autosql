@@ -1,0 +1,33 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "revision",
+    srcs = ["revision.go"],
+    importpath = "autosql/pkg/migrate/revision",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/migrate",
+        "@com_github_jackc_pgx_v5//:pgx",
+        "@com_github_jackc_pgx_v5//pgconn",
+    ],
+)
+
+go_test(
+    name = "revision_test",
+    srcs = ["revision_test.go"],
+    embed = [":revision"],
+    deps = [
+        "//pkg/migrate",
+        "@com_github_jackc_pgx_v5//:pgx",
+    ],
+)
+
+filegroup(
+    name = "package_srcs",
+    srcs = glob(
+        ["**"],
+        allow_empty = True,
+        exclude = ["BUILD.bazel"],
+    ),
+    visibility = ["//:__pkg__"],
+)
