@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 env:
-  IMAGE: ghcr.io/stigenai/autosql
+  IMAGE: 469778645875.dkr.ecr.us-east-2.amazonaws.com/stigenai/autosql
 
 jobs:
   publication-preflight:
@@ -253,12 +253,17 @@ jobs:
           mv -f "image/amd64/autosql-${GITHUB_REF_NAME}-linux-amd64" image/amd64/autosql
           mv -f "image/arm64/autosql-${GITHUB_REF_NAME}-linux-arm64" image/arm64/autosql
       - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+      - name: Configure AWS credentials (OIDC for ECR)
         if: github.event_name == 'push'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_TOKEN }}
+          role-to-assume: arn:aws:iam::469778645875:role/gha-images-ecr
+          aws-region: us-east-2
+      - name: Log in to Amazon ECR
+        if: github.event_name == 'push'
+        run: |
+          aws ecr get-login-password --region us-east-2 \
+            | docker login --username AWS --password-stdin 469778645875.dkr.ecr.us-east-2.amazonaws.com
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         id: meta
         with:
@@ -296,6 +301,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
+      - name: Configure AWS credentials (OIDC for ECR)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: arn:aws:iam::469778645875:role/gha-images-ecr
+          aws-region: us-east-2
+      - name: Log in to Amazon ECR
+        run: |
+          aws ecr get-login-password --region us-east-2 \
+            | docker login --username AWS --password-stdin 469778645875.dkr.ecr.us-east-2.amazonaws.com
       - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
           registry: ghcr.io
